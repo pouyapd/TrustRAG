@@ -18,3 +18,7 @@ matplotlib>=3.8
 # than incidental.
 transformers>=4.40
 torch>=2.2
+
+# Inter-annotator agreement (Krippendorff's alpha) in the November 2026 study
+# (studies/reference_sensitivity_2026-11: analyse_v2.py, stat_audit.py).
+krippendorff>=0.6

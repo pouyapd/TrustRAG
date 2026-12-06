@@ -68,6 +68,12 @@ There's exactly one implementation of `precision_at_k`, `mean_reciprocal_rank`, 
 
 `.github/workflows/ci.yml` runs unit tests *and* an end-to-end evaluation regression on every PR. If a refactor pushes failure rate above the threshold or drops recall below it, CI breaks. This is the production-RAG equivalent of "tests must pass."
 
+Since December 2026 the same workflow also:
+
+- runs the tests on Python 3.11 (the Docker image) and 3.12;
+- reruns the November 2026 study's analysis on the committed orderings (cluster-level inference, the position-matched control, the tables and the independent re-implementation) and fails if any committed result file changes;
+- checks every relative link and heading anchor in the Markdown files (`scripts/check_links.py`).
+
 ## Why these tradeoffs
 
 | Decision | Tradeoff |

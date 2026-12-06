@@ -831,6 +831,7 @@ def audit_outputs(qa: dict, na: dict) -> None:
 
 def main() -> int:
     GEN.mkdir(parents=True, exist_ok=True)
+    FIG.mkdir(parents=True, exist_ok=True)  # extra_figures() writes here before figures() runs
     qa, qraw = load("qasper")
     na, nraw = load("nq")
     corpus_macros("Q", qa, qraw)

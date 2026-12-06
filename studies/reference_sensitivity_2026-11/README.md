@@ -43,8 +43,10 @@ on a laptop CPU); outputs can be compared with the committed files (`git diff --
 | 10 | `python scripts/verify_numbers.py` | `results/audit/numeric_consistency.json`: independent re-implementation, compared with the analyses, macros and tables | seconds |
 | 11 | `pytest tests -q` | unit tests | seconds |
 
-Dependencies: `pip install -r ../../requirements.txt krippendorff matplotlib` (Python 3.11 or newer;
-the results were produced with Python 3.12.7, see `environment_freeze.txt`).
+Dependencies: `pip install -r ../../requirements.txt -r ../../requirements-research.txt` (Python 3.12
+or newer: `make_tables.py` uses f-string syntax added in 3.12; the results were produced with
+Python 3.12.7, see `environment_freeze.txt`). CI reruns steps 3, 8, 9, 10 and 11 on every pull
+request and fails if a committed output changes.
 
 **Steps that need the corpora, the models or the internet.** Fetch the corpora as described in
 [docs/DATASETS.md](../../docs/DATASETS.md).

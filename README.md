@@ -3,7 +3,7 @@
 </p>
 
 [![CI](https://github.com/pouyapd/TrustRAG/actions/workflows/ci.yml/badge.svg)](https://github.com/pouyapd/TrustRAG/actions/workflows/ci.yml)
-![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
+![Python 3.11 | 3.12](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Code archive v1.0.0: DOI 10.5281/zenodo.22879358](https://img.shields.io/badge/code%20archive%20v1.0.0-10.5281%2Fzenodo.22879358-blue)](https://doi.org/10.5281/zenodo.22879358)
 [![Annotation package: DOI 10.5281/zenodo.22879569](https://img.shields.io/badge/annotation%20package-10.5281%2Fzenodo.22879569-blue)](https://doi.org/10.5281/zenodo.22879569)
@@ -29,7 +29,7 @@ documented in [docs/EARLIER_STUDY_2026-09.md](docs/EARLIER_STUDY_2026-09.md).
 
 **[Main findings](#main-findings)** · **[Protocol](#evaluation-protocol)** ·
 **[Reproduce](#reproduce-the-results)** · **[Data and licences](#datasets-and-licences)** ·
-**[Repository map](#repository-map)** · **[Cite](#citation)**
+**[Engineering](#engineering)** · **[Repository map](#repository-map)** · **[Cite](#citation)**
 
 ## Main findings
 
@@ -100,18 +100,23 @@ subset; bge-m3 (dense) and four earlier-study models on the 290/300-question sub
 
 ## Reproduce the results
 
-Python 3.11 or newer; no GPU, API key or corpus download is needed for the analyses.
+No GPU, API key or corpus download is needed for the analyses. The study scripts need Python 3.12 or
+newer; the framework in `src/` also runs on 3.11.
 
 ```bash
 git clone https://github.com/pouyapd/TrustRAG.git && cd TrustRAG
 python -m venv venv && source venv/bin/activate     # Windows: venv\Scripts\activate
-pip install -r requirements.txt krippendorff matplotlib
+pip install -r requirements.txt -r requirements-research.txt
 cd studies/reference_sensitivity_2026-11
-python scripts/cluster_inference.py                 # primary tests and reference effects
-python scripts/position_control.py                  # position-matched random-gold control
+python scripts/cluster_inference.py                 # primary tests and reference effects (~1 min)
+python scripts/position_control.py                  # position-matched random-gold control (~1 min)
+python scripts/make_tables.py                       # tables and number macros, written locally
+python scripts/verify_numbers.py                    # independent re-implementation, compared with all of the above
 pytest tests -q
+git diff --stat -- .                                # empty: every committed result was reproduced
 ```
 
+CI runs exactly these steps on every pull request and fails if a committed result file changes.
 [`studies/reference_sensitivity_2026-11/README.md`](studies/reference_sensitivity_2026-11/README.md)
 lists the full pipeline in order, with run times, the outputs each step writes, and the steps that
 need the corpora or the models. The per-question files in `results/raw/` contain no dataset text.
@@ -127,19 +132,64 @@ need the corpora or the models. The per-question files in `results/raw/` contain
 Neither corpus is redistributed here. The code and the text-free result files are under the MIT
 licence ([LICENSE](LICENSE)).
 
+## Engineering
+
+The study runs on a small evaluation framework in `src/`. Model inference and scoring are separate:
+every model's full chunk ordering is stored once, and every reference, metric and test is computed
+from the stored orderings, so a new reference rule or statistic needs no new model run.
+
+```mermaid
+flowchart LR
+    subgraph data["src/data"]
+        L["Loaders<br/>QASPER, Natural Questions,<br/>HotpotQA, 2WikiMultiHopQA"] --> Q["Unified question schema,<br/>deterministic IDs, licence rules"]
+    end
+    subgraph rag["src/rag"]
+        C["Chunker with verified<br/>character offsets"]
+    end
+    subgraph evaluation["src/evaluation"]
+        R["References built from<br/>several annotators"] --> M["Metrics, exact chance level,<br/>bootstrap, permutation, McNemar"]
+    end
+    Q --> C --> E["Every model ranks every chunk<br/>BM25, bi-encoders, ColBERT,<br/>cross-encoders (scoring scripts)"]
+    E --> O[("Stored chunk orderings<br/>text-free, per question")]
+    O --> R
+    M --> S["Study analyses, controls<br/>and audits (studies/)"]
+    S --> V["Independent<br/>re-implementation"]
+```
+
+| Part | What it does |
+|---|---|
+| `src/data/` | Loaders for QASPER, Natural Questions, HotpotQA and 2WikiMultiHopQA into one question schema, with deterministic question and document IDs and dataset licence rules |
+| `src/rag/chunking.py` | Token-based chunking (cl100k) that keeps each chunk's character offsets in the source document, checked against the text |
+| `src/rag/embedders.py` | The earlier study's embedding models, named in one place with the details a run records |
+| `src/evaluation/` | Evidence references from several annotators, evidence-level metrics, statistics (bootstrap intervals, exact McNemar, permutation tests), run provenance, and the failure taxonomy of the earlier study |
+| `src/api/`, `docker/` | FastAPI service (`/ingest`, `/query`, `/evaluate`, `/health`, `/metrics`) with a Chroma vector store, OpenAI, Anthropic or offline mock models, and Prometheus metrics; see [docs/QUICKSTART.md](docs/QUICKSTART.md) |
+
+**Quality checks.** GitHub Actions ([`ci.yml`](.github/workflows/ci.yml)) runs on every pull request:
+
+- **Tests.** Ruff lint and the test suite on Python 3.11 and 3.12 (573 tests; those that need the
+  annotation package, a finished experiment run or matplotlib skip without them), with coverage.
+- **Offline evaluation.** The offline evaluation regression and a threshold re-scoring that calls no
+  model.
+- **Study reproduction.** The study's unit tests; steps 3, 8, 9 and 10 of the study pipeline; and a
+  check that every committed result file is reproduced exactly.
+- **Links.** Every relative link and heading anchor in the Markdown files is checked
+  ([`scripts/check_links.py`](scripts/check_links.py)).
+- **Docker.** A Docker image build with an import smoke test.
+
 ## Repository map
 
 ```
 studies/reference_sensitivity_2026-11/   current study: scripts, text-free orderings, analyses, audits, tests
-src/                                     loaders, chunker with character offsets, embedders, evaluation code
-scripts/                                 earlier-study scripts (localisation, decomposition, annotation)
+src/                                     loaders, chunker with character offsets, embedders, evaluation, API
+scripts/                                 earlier-study scripts (localisation, decomposition, annotation), link check
 results/                                 earlier-study result files, fixed at tag v1.1.0; results/exploratory/
 docs/                                    datasets, architecture, the earlier study (EARLIER_STUDY_2026-09.md), figures
 tests/                                   test suite of the framework
+.github/workflows/ci.yml                 tests, study reproduction, link check, Docker build
 ```
 
 The FastAPI service and Docker setup that the earlier evaluation wraps are described in
-[docs/QUICKSTART.md](docs/QUICKSTART.md).
+[docs/QUICKSTART.md](docs/QUICKSTART.md), and the design in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Citation
 
