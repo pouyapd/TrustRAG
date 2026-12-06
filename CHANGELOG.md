@@ -1,5 +1,26 @@
 # Changelog
 
+## Unreleased — engineering and documentation (6 December 2026)
+
+No result file changes, and no analysis gives a different number.
+
+- **CI.** The tests now run on Python 3.11 and 3.12. A new job reruns steps 3, 8, 9 and 10 of the
+  study pipeline and the study's unit tests on the committed orderings, then fails if any committed
+  result file changes. A new job checks relative links and heading anchors in every Markdown file.
+  The workflow has read-only permissions, and a newer push cancels the run in progress.
+- **Fresh-clone fix.** `make_tables.py` (step 9) stopped with `FileNotFoundError` in a fresh clone,
+  because one figure was written before the untracked `figures/` folder was created. The folder is
+  now created first. The tables and macros it writes are unchanged.
+- **Dependencies.** `krippendorff`, which the study needs, is now in `requirements-research.txt`.
+  The README and the study README install from the two requirement files.
+- **Python version.** The README said Python 3.11 or newer, but `make_tables.py` uses f-string syntax
+  added in Python 3.12. The study now states Python 3.12 or newer; the framework and the Docker
+  image stay on 3.11.
+- **README.** A new Engineering section, with a code-flow diagram, the parts of `src/` and the
+  checks CI runs. The Reproduce section lists the full verification chain.
+- **Links.** Two broken heading anchors fixed (`docs/QUICKSTART.md`, `docs/EARLIER_STUDY_2026-09.md`);
+  new `scripts/check_links.py`.
+
 ## Unreleased — final analysis of the reference-construction study, new README (28 November 2026)
 
 No result file of tag `v1.1.0` changes.

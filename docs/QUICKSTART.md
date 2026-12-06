@@ -2,7 +2,7 @@
 
 Three ways to run TrustRAG, in increasing order of fidelity. This page covers the pipeline and
 the service; to reproduce the study's results, see the
-[Reproducibility section of the README](../README.md#reproducibility).
+[Reproduce section of the README](../README.md#reproduce-the-results).
 
 ## 1. Offline mode (no API key, seconds once installed)
 

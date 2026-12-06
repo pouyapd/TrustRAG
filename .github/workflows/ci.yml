@@ -9,12 +9,21 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
+# A newer push to the same branch or pull request cancels the run in progress.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.12"]
+        # 3.11 is the Docker image's Python; 3.12 is the study's (see the study job).
+        python-version: ["3.11", "3.12"]
 
     steps:
       - uses: actions/checkout@v4
@@ -44,7 +53,7 @@ jobs:
       - name: Upload coverage report
         uses: actions/upload-artifact@v4
         with:
-          name: coverage-report
+          name: coverage-report-py${{ matrix.python-version }}
           path: coverage.xml
 
   evaluation-regression:
@@ -88,6 +97,63 @@ jobs:
         with:
           name: eval-report
           path: reports/
+
+  # Reruns the November 2026 study's analysis on the committed, text-free orderings (no corpus,
+  # model or network) and fails if any committed result file changes.
+  study-reproduction:
+    runs-on: ubuntu-latest
+    needs: test
+    defaults:
+      run:
+        working-directory: studies/reference_sensitivity_2026-11
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        working-directory: .
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-research.txt
+
+      - name: Syntax and undefined names in the study code
+        run: ruff check . --select E9,F63,F7,F82 --target-version py312
+
+      - name: Study unit tests
+        run: pytest tests -q -p no:cacheprovider
+
+      - name: Cluster-level inference (step 3)
+        run: python scripts/cluster_inference.py
+
+      - name: Position-matched control (step 8)
+        run: python scripts/position_control.py
+
+      - name: Tables and number macros (step 9, local only)
+        run: python scripts/make_tables.py
+
+      - name: Independent re-implementation (step 10)
+        run: python scripts/verify_numbers.py
+
+      - name: Committed results are reproduced exactly
+        run: git diff --exit-code --stat -- .
+
+  docs-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Relative links and anchors in Markdown files
+        run: python scripts/check_links.py
 
   docker-build:
     runs-on: ubuntu-latest

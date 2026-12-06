@@ -235,7 +235,7 @@ every row, so the comparison runs on the same retrieval output at no extra infer
 
 ## Main findings
 
-The rank distributions are in the figure at the [top of this page](#trustrag). The numbers in
+The rank distributions are in the figure at the [top of this page](#trustrag-the-september-2026-study-tag-v110). The numbers in
 this section score QASPER against the union of its annotators and NQ against its first
 annotator, as the manuscript does; [Exploratory analyses after submission](#exploratory-analyses-after-submission)
 shows which of them depend on that choice.
