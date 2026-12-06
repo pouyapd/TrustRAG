@@ -166,8 +166,8 @@ flowchart LR
 
 **Quality checks.** GitHub Actions ([`ci.yml`](.github/workflows/ci.yml)) runs on every pull request:
 
-- **Tests.** Ruff lint and the test suite on Python 3.11 and 3.12 (573 tests; 24 skip when the
-  annotation package or a finished experiment run is not in the checkout), with coverage.
+- **Tests.** Ruff lint and the test suite on Python 3.11 and 3.12 (573 tests; those that need the
+  annotation package, a finished experiment run or matplotlib skip without them), with coverage.
 - **Offline evaluation.** The offline evaluation regression and a threshold re-scoring that calls no
   model.
 - **Study reproduction.** The study's unit tests; steps 3, 8, 9 and 10 of the study pipeline; and a
