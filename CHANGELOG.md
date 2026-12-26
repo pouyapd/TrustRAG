@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — scope of the headline figures (26 December 2026)
+
+Documentation only; no result, script or figure changes.
+
+- **README.** The findings table now states which models and which release its ranges cover: six models
+  on all 2,197 QASPER questions and five on all 1,278 Natural Questions questions, as released on
+  28 November 2026. The 290/300-question subsets with more models are not included in those ranges.
+
 ## Unreleased — engineering and documentation (6 December 2026)
 
 No result file changes, and no analysis gives a different number.
