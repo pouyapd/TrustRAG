@@ -38,7 +38,9 @@ documented in [docs/EARLIER_STUDY_2026-09.md](docs/EARLIER_STUDY_2026-09.md).
 </p>
 
 On 2,197 QASPER questions (684 papers) and 1,278 Natural Questions (NQ) questions (1,235 Wikipedia
-pages), with BM25, bi-encoders, ColBERT-small and cross-encoders:
+pages), with BM25, bi-encoders, ColBERT-small and cross-encoders. The ranges below are for the six
+models run on all QASPER questions and the five run on all NQ questions, as released on
+28 November 2026; the 290/300-question subsets with more models are not included in them:
 
 | | QASPER | Natural Questions |
 |---|---|---|
