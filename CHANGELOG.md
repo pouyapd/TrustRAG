@@ -12,6 +12,9 @@ Documentation and labels only; no result, number or figure changes.
   its date and tag.
 - **Exploratory analyses.** Their label now reads "not part of the September 2026 study", in
   the three scripts and in the files they write. Only this label changed.
+- **Limitations.** `docs/paper/limitations.md` ends with a current section on completed work, remaining
+  limitations, optional experiments and claims that are not made. It replaces a task list of 2 September
+  2026; `docs/paper/README.md` refers to it. Sections 1 to 10 are unchanged.
 - **Author line.** No city in the README, `docs/EARLIER_STUDY_2026-09.md` and `.zenodo.json` (repository
   files only; the Zenodo records are unchanged).
 
