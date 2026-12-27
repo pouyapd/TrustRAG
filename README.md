@@ -69,8 +69,8 @@ models run on all QASPER questions and the five run on all NQ questions, as rele
   for every model. The controls do not show that this is recognition of valid evidence as such.
 - **Single-annotator references compress model differences.** Significantly different models never
   change order, but the union helps neural localisers more than BM25. On NQ, MiniLM-L6 leads BM25 by
-  2.2 points under the first annotator (Holm-adjusted p = 0.31) and by 5.0 points under the union
-  (p = 0.004).
+  2.2 points under the first annotator (Holm-adjusted p = 0.32) and by 5.0 points under the union
+  (p = 0.006).
 - **Single references penalise valid evidence.** A share of every model's rank-1 misses are passages
   another annotator marked, and the share is highest for the strongest models.
 
