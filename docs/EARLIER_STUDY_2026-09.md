@@ -20,8 +20,8 @@ reached the right document, does it rank the passage that supports the answer fi
 > is recomputable from text-free per-question orderings. Moving from the first annotator to the
 > union raises rank-1 localisation by 4–9 points for every model. A random-gold control shows the
 > gain is mostly real evidence. A single-annotator reference compresses the differences between
-> neural models and BM25. The revised manuscript is in preparation and not yet submitted. The rest
-> of this page documents the September 2026 study at tag `v1.1.0`.
+> neural models and BM25. The follow-up manuscript was submitted to a journal in November 2026
+> and has not been published. The rest of this page documents the September 2026 study at tag `v1.1.0`.
 
 **[Quickstart](#quickstart)** · **[Main findings](#main-findings)** ·
 **[Reproduce the results](#reproducibility)** · **[Paper status and DOIs](#paper-status-and-identifiers)** ·
@@ -67,7 +67,7 @@ audited.
 | **Datasets** | QASPER dev (290 questions) and Natural Questions validation (300 questions) for localisation; HotpotQA and 2WikiMultihopQA for the retrieval decomposition only. Corpora are not redistributed: loaders, download commands and checksums are in [docs/DATASETS.md](DATASETS.md) |
 | **Intended users** | Researchers who evaluate retrievers and rerankers for RAG at the level of evidence; builders of QA datasets whose evidence annotations serve as a scoring reference; readers checking the manuscript's numbers |
 | **Requirements** | Python 3.11+, a CPU; no API key for anything reported |
-| **Status** | Research code. The September 2026 manuscript was desk-rejected by *Language Resources and Evaluation* on 20 November 2026 (no peer review). A revised manuscript based on the [follow-up study](../studies/reference_sensitivity_2026-11/README.md) is in preparation ([details](#paper-status-and-identifiers)) |
+| **Status** | Research code. The September 2026 manuscript was desk-rejected by *Language Resources and Evaluation* on 20 November 2026 (no peer review). A manuscript on the [follow-up study](../studies/reference_sensitivity_2026-11/README.md) was submitted to a journal in November 2026 and has not been published ([details](#paper-status-and-identifiers)) |
 
 ## How it works
 
@@ -128,11 +128,11 @@ the annotation package, and from the corpora and models. The FastAPI service
 **Right Document, Wrong Passage: Evidence Localisation in Retrieval-Augmented Generation Evaluation
 on QASPER and Natural Questions.** Pouya Bathaei Pourmand, 2026.
 
-**Status (25 November 2026):** submitted to *Language Resources and Evaluation* (Springer) on
+**Status:** submitted to *Language Resources and Evaluation* (Springer) on
 23 September 2026, passed technical checks on 28 September 2026, and was desk-rejected on
-20 November 2026, without peer review. It was not published. A revised manuscript, *Whose evidence
-counts? Reference construction and completeness in evidence-level retrieval evaluation on QASPER
-and Natural Questions*, is in preparation and has not been submitted. Its code and results are in
+20 November 2026, without peer review. It was not published. A follow-up manuscript, *Whose evidence
+counts? Reference construction as a measurement problem in evidence-level retrieval evaluation*,
+was submitted to a journal in November 2026 and has not been published. Its code and results are in
 [`studies/reference_sensitivity_2026-11/`](../studies/reference_sensitivity_2026-11/README.md).
 Neither manuscript is in the repository.
 
@@ -692,8 +692,8 @@ To cite the annotation package itself, use its version DOI,
 
 The manuscript *Right document, wrong passage: evidence localisation in retrieval-augmented
 generation evaluation on QASPER and Natural Questions* was submitted to *Language Resources and
-Evaluation* on 23 September 2026 and desk-rejected on 20 November 2026. A revised manuscript is in
-preparation. A citation to the article will replace the software citation if it is published.
+Evaluation* on 23 September 2026 and desk-rejected on 20 November 2026. A follow-up manuscript
+was submitted to a journal in November 2026. A citation to the article will replace the software citation if it is published.
 
 ## Contributing
 
@@ -720,5 +720,5 @@ distributed under CC BY 4.0.
 
 ## Author
 
-Pouya Bathaei Pourmand — independent researcher, Genoa, Italy.
+Pouya Bathaei Pourmand, independent researcher.
 ORCID [0009-0000-6875-6275](https://orcid.org/0009-0000-6875-6275).

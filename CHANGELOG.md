@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased — manuscript status and author line (27 December 2026)
+
+Documentation only; no result, script or figure changes.
+
+- **Manuscript status.** `CITATION.cff`, `docs/EARLIER_STUDY_2026-09.md` and `docs/paper/README.md` still
+  said that the follow-up manuscript was in preparation. It was submitted to a journal in November 2026
+  and has not been published.
+- **Author line.** No city in the README, `docs/EARLIER_STUDY_2026-09.md` and `.zenodo.json` (repository
+  files only; the Zenodo records are unchanged).
+
 ## Unreleased — scope of the headline figures (26 December 2026)
 
 Documentation only; no result, script or figure changes.
