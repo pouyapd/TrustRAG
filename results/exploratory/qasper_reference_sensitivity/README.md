@@ -1,7 +1,7 @@
 # QASPER localisation under alternative evidence references
 
-**Exploratory. Not part of the submitted manuscript.** Run on 10 October 2026, after the
-manuscript was submitted, as the counterpart of
+**Exploratory. Not part of the September 2026 study.** Run on 10 October 2026, after tag
+`v1.1.0`, as the counterpart of
 [`../nq_reference_sensitivity/`](../nq_reference_sensitivity/README.md). Nothing here
 changes a file in `results/localisation/`; the manuscript's QASPER numbers are reproduced
 exactly below, then re-scored.

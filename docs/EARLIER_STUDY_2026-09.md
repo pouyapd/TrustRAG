@@ -1,6 +1,6 @@
 # TrustRAG: the September 2026 study (tag v1.1.0)
 
-> This page is the former top-level README of the repository, moved here unchanged on 27 November 2026 (links adjusted to the new location). It documents the earlier study, *Right document, wrong passage*, and the code and result files fixed at tag [`v1.1.0`](https://github.com/pouyapd/TrustRAG/tree/v1.1.0). The current study is described in the [top-level README](../README.md).
+> This page is the former top-level README of the repository, moved here on 27 November 2026 (links adjusted; status text updated since). It documents the earlier study, *Right document, wrong passage*, and the code and result files fixed at tag [`v1.1.0`](https://github.com/pouyapd/TrustRAG/tree/v1.1.0). The current study is described in the [top-level README](../README.md).
 
 
 **Evidence-level evaluation for retrieval-augmented generation (RAG): once a retriever has
@@ -20,8 +20,8 @@ reached the right document, does it rank the passage that supports the answer fi
 > is recomputable from text-free per-question orderings. Moving from the first annotator to the
 > union raises rank-1 localisation by 4–9 points for every model. A random-gold control shows the
 > gain is mostly real evidence. A single-annotator reference compresses the differences between
-> neural models and BM25. The follow-up manuscript was submitted to a journal in November 2026
-> and has not been published. The rest of this page documents the September 2026 study at tag `v1.1.0`.
+> neural models and BM25. The manuscript is submitted to *Information Processing & Management* (IP&M)
+> and has not been accepted or published. The rest of this page documents the September 2026 study at tag `v1.1.0`.
 
 **[Quickstart](#quickstart)** · **[Main findings](#main-findings)** ·
 **[Reproduce the results](#reproducibility)** · **[Paper status and DOIs](#paper-status-and-identifiers)** ·
@@ -40,7 +40,7 @@ of QASPER questions and 0.35–0.51 of NQ questions, against an analytic chance 
 [Main findings](#main-findings) · [Human-reviewed attribution study](#human-reviewed-attribution-study) ·
 [Gold-span completeness audit](#gold-span-completeness-audit) · [Oracle-evidence control](#oracle-evidence-control-a-replication) ·
 [Decomposition and a withdrawn result](#retrieval-decomposition-and-a-withdrawn-result) ·
-[Exploratory analyses after submission](#exploratory-analyses-after-submission) ·
+[Exploratory analyses after tag v1.1.0](#exploratory-analyses-after-tag-v110) ·
 [Reproducibility](#reproducibility) · [Repository structure](#repository-structure) · [Tests](#tests) ·
 [Limitations](#limitations) · [Version](#version-and-release) · [Citation](#citation) ·
 [Contributing](#contributing) · [License](#license)
@@ -67,7 +67,7 @@ audited.
 | **Datasets** | QASPER dev (290 questions) and Natural Questions validation (300 questions) for localisation; HotpotQA and 2WikiMultihopQA for the retrieval decomposition only. Corpora are not redistributed: loaders, download commands and checksums are in [docs/DATASETS.md](DATASETS.md) |
 | **Intended users** | Researchers who evaluate retrievers and rerankers for RAG at the level of evidence; builders of QA datasets whose evidence annotations serve as a scoring reference; readers checking the manuscript's numbers |
 | **Requirements** | Python 3.11+, a CPU; no API key for anything reported |
-| **Status** | Research code. The September 2026 manuscript was desk-rejected by *Language Resources and Evaluation* on 20 November 2026 (no peer review). A manuscript on the [follow-up study](../studies/reference_sensitivity_2026-11/README.md) was submitted to a journal in November 2026 and has not been published ([details](#paper-status-and-identifiers)) |
+| **Status** | Research code. This study is the foundation of the [expanded study](../studies/reference_sensitivity_2026-11/README.md), whose manuscript is submitted to *Information Processing & Management* (IP&M) and has not been accepted or published ([details](#paper-status-and-identifiers)) |
 
 ## How it works
 
@@ -128,11 +128,10 @@ the annotation package, and from the corpora and models. The FastAPI service
 **Right Document, Wrong Passage: Evidence Localisation in Retrieval-Augmented Generation Evaluation
 on QASPER and Natural Questions.** Pouya Bathaei Pourmand, 2026.
 
-**Status:** submitted to *Language Resources and Evaluation* (Springer) on
-23 September 2026, passed technical checks on 28 September 2026, and was desk-rejected on
-20 November 2026, without peer review. It was not published. A follow-up manuscript, *Whose evidence
-counts? Reference construction as a measurement problem in evidence-level retrieval evaluation*,
-was submitted to a journal in November 2026 and has not been published. Its code and results are in
+**Status:** unpublished manuscript of the September 2026 study. The work was then expanded, updated and
+revised in *Whose evidence counts? Reference construction as a measurement problem in evidence-level
+retrieval evaluation*, which is submitted to *Information Processing & Management* (IP&M) and has not
+been accepted or published. The public code and results of the expanded study are in
 [`studies/reference_sensitivity_2026-11/`](../studies/reference_sensitivity_2026-11/README.md).
 Neither manuscript is in the repository.
 
@@ -164,7 +163,7 @@ reporting localisation against chance and for auditing evidence annotations befo
 a scoring reference. These localisation figures score QASPER against the union of its annotators
 and NQ against its first annotator, as the manuscript does; the hit@1 range, the median rank and
 two significance statements depend on that choice
-([exploratory analyses](#exploratory-analyses-after-submission)).
+([exploratory analyses](#exploratory-analyses-after-tag-v110)).
 
 ## The problem: right document, wrong passage
 
@@ -237,7 +236,7 @@ every row, so the comparison runs on the same retrieval output at no extra infer
 
 The rank distributions are in the figure at the [top of this page](#trustrag-the-september-2026-study-tag-v110). The numbers in
 this section score QASPER against the union of its annotators and NQ against its first
-annotator, as the manuscript does; [Exploratory analyses after submission](#exploratory-analyses-after-submission)
+annotator, as the manuscript does; [Exploratory analyses after tag v1.1.0](#exploratory-analyses-after-tag-v110)
 shows which of them depend on that choice.
 
 | | QASPER (n = 290) | NQ (n = 300) |
@@ -421,9 +420,9 @@ coincidence of the top-*k* cut, not equal ranking skill: BM25 ranks worse inside
 compensates by admitting more chunks from it (3.2 vs 2.7). The withdrawal is kept on record here
 and in the manuscript.
 
-## Exploratory analyses after submission
+## Exploratory analyses after tag v1.1.0
 
-**Not part of the September 2026 manuscript, not peer-reviewed, and designed after submission.**
+**Not part of the September 2026 manuscript, not peer-reviewed, and designed after tag `v1.1.0`.**
 Everything here is under [`results/exploratory/`](../results/exploratory/README.md) and changes no file and no number in
 the sections above. These analyses led to the follow-up study in
 [`studies/reference_sensitivity_2026-11/`](../studies/reference_sensitivity_2026-11/README.md). That
@@ -588,7 +587,7 @@ results/
   localisation/      per-question rows, summaries, tests, bootstrap, sweeps, contrasts, hit@k, figure, README
   figures/           decomposition, oracle, human-validation and gold-span figures
   *.json             A/B/C decomposition, BM25 baseline and sweep outputs
-  exploratory/       analyses made after submission, not in the manuscript (README in each folder)
+  exploratory/       analyses made after tag v1.1.0, not in the manuscript (README in each folder)
 studies/
   reference_sensitivity_2026-11/   follow-up study: scripts, text-free per-question orderings, analyses, audits, tests
 docs/
@@ -638,7 +637,7 @@ Read before quoting any number above.
   models, and the corpus contrasts are descriptive, not causal.
 - **The two corpora build their evidence reference differently.** The NQ loader keeps the
   first annotator who marked a long answer; QASPER's reference is the union of its annotators.
-  Exploratory re-scorings made after submission and not in the manuscript
+  Exploratory re-scorings made after tag v1.1.0 and not in the manuscript
   ([NQ](../results/exploratory/nq_reference_sensitivity/README.md),
   [QASPER](../results/exploratory/qasper_reference_sensitivity/README.md),
   [both under matching references](../results/exploratory/reference_sensitivity_claims.md)) leave
@@ -691,9 +690,9 @@ To cite the annotation package itself, use its version DOI,
 [10.5281/zenodo.22879569](https://doi.org/10.5281/zenodo.22879569).
 
 The manuscript *Right document, wrong passage: evidence localisation in retrieval-augmented
-generation evaluation on QASPER and Natural Questions* was submitted to *Language Resources and
-Evaluation* on 23 September 2026 and desk-rejected on 20 November 2026. A follow-up manuscript
-was submitted to a journal in November 2026. A citation to the article will replace the software citation if it is published.
+generation evaluation on QASPER and Natural Questions* is unpublished. The expanded study is submitted
+to *Information Processing & Management* (IP&M). A citation to the article will replace the software
+citation if it is published.
 
 ## Contributing
 

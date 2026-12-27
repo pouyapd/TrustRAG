@@ -42,7 +42,7 @@ abstract: >-
   currently the annotation package, and DataCite registers it as a CC BY 4.0 dataset, so
   it is not a DOI for the code. The manuscript "Right document, wrong passage: evidence
   localisation in retrieval-augmented generation evaluation on QASPER and Natural
-  Questions" was submitted to Language Resources and Evaluation on 23 September 2026 and
-  desk-rejected on 20 November 2026 without peer review; it was not published. A follow-up
-  manuscript (studies/reference_sensitivity_2026-11/) was submitted to a journal in November
-  2026 and has not been published; cite this software release until an article exists.
+  Questions" describes this version of the study. The work was then expanded
+  (studies/reference_sensitivity_2026-11/) and submitted to Information Processing &
+  Management; it has not been accepted or published. Cite this software release until an
+  article exists.

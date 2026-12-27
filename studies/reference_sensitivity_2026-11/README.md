@@ -1,7 +1,8 @@
 # Reference construction in evidence-level retrieval evaluation (study of November 2026)
 
 Code, text-free per-question data and results of the current TrustRAG study. The study is reported in
-a single-author journal manuscript, which has not been published and is not in this repository.
+a single-author manuscript submitted to *Information Processing & Management* (IP&M); it has not been
+accepted or published and is not in this repository.
 Overview, figures and main findings: [top-level README](../../README.md).
 
 ## What is in this folder

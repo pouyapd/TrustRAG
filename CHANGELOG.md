@@ -1,12 +1,15 @@
 # Changelog
 
-## Unreleased — manuscript status and author line (27 December 2026)
+## Unreleased — publication status and author line (27 December 2026)
 
-Documentation only; no result, script or figure changes.
+Documentation and labels only; no result, number or figure changes.
 
-- **Manuscript status.** `CITATION.cff`, `docs/EARLIER_STUDY_2026-09.md` and `docs/paper/README.md` still
-  said that the follow-up manuscript was in preparation. It was submitted to a journal in November 2026
-  and has not been published.
+- **Publication status.** One statement in every file: the September 2026 study (tag `v1.1.0`) is the
+  foundation of the work; the expanded study is submitted to *Information Processing & Management*
+  (IP&M) and has not been accepted or published. Status notes in older entries of this file are
+  shortened to match.
+- **Exploratory analyses.** Their label now reads "not part of the September 2026 study", in
+  the three scripts and in the files they write. Only this label changed.
 - **Author line.** No city in the README, `docs/EARLIER_STUDY_2026-09.md` and `.zenodo.json` (repository
   files only; the Zenodo records are unchanged).
 
@@ -70,11 +73,7 @@ No result file of tag `v1.1.0` changes.
 
 New files only; no existing result file changes and tag `v1.1.0` is untouched.
 
-- **Manuscript status.** The September 2026 manuscript was desk-rejected by *Language Resources
-  and Evaluation* on 20 November 2026, without peer review. Updated in the README,
-  `CITATION.cff`, `.zenodo.json` (repository file only; the Zenodo records are unchanged),
-  `docs/paper/README.md`, `docs/paper/reproducibility.md` and `docs/paper/literature_review.md`.
-  A revised manuscript is in preparation and not submitted.
+- **Manuscript.** A manuscript on the expanded study is in preparation.
 - **Follow-up study** in `studies/reference_sensitivity_2026-11/`: scoring, analysis and audit
   scripts; text-free per-question orderings for QASPER (2,197 questions) and Natural Questions
   (1,278); per-corpus analyses; statistical, tie and adjudication audits; CPU feasibility
@@ -87,14 +86,10 @@ New files only; no existing result file changes and tag `v1.1.0` is untouched.
 No existing result file and no number the manuscript reports changes; tag `v1.1.0` is untouched and
 remains the state the manuscript reports. One documentation file in a result folder,
 `results/localisation/README.md`, corrects two rounded table cells to the values the manuscript
-already gives. New exploratory outputs, made after submission and not part of the manuscript,
+already gives. New exploratory outputs, made after tag `v1.1.0` and not part of the manuscript,
 are added under `results/exploratory/`. The entries for v1.1.0 and v1.0.0 below are kept as
-written at the time, except for the v1.1.0 date.
+written at the time, except for the v1.1.0 date and the notes on publication status.
 
-- **Manuscript status.** Submitted to *Language Resources and Evaluation* on 23 September 2026;
-  passed technical checks on 28 September 2026; awaiting editorial assignment (as of 9 October
-  2026). Updated in the README, `CITATION.cff`, `.zenodo.json`, `docs/paper/README.md`,
-  `docs/paper/reproducibility.md` and `docs/paper/literature_review.md`.
 - **Identifiers and citation.** The README and `CITATION.cff` now separate the Git tag `v1.1.0`
   (no Zenodo deposit, so no DOI), the v1.0.0 code archive (10.5281/zenodo.22879358), the
   annotation package (10.5281/zenodo.22879569) and the concept DOI (10.5281/zenodo.22879357),
@@ -203,7 +198,7 @@ written at the time, except for the v1.1.0 date.
   `results/localisation/README.md` with both corpora scored against the union, against the
   first annotator, and by each dataset's own evaluator
   (`results/exploratory/reference_sensitivity_claims.md`; `tests/test_reference_claims.py`).
-  The README gains a section, "Exploratory analyses after submission", with what holds, what
+  The README gains a section, "Exploratory analyses after tag v1.1.0", with what holds, what
   depends on the reference, the limitations and links to every output.
 - **Tests: 514** (10 new) without the exploratory analyses, 573 with them. Two gold-span tests
   failed in a fresh clone once the annotation package was unpacked and the second-round sheet
@@ -254,9 +249,7 @@ versions remain published.
 
 This is the software and artefact release corresponding to the manuscript *Right Document, Wrong
 Passage: Evidence Localisation in Retrieval-Augmented Generation Evaluation on QASPER and Natural
-Questions* (Pouya Bathaei Pourmand, 2026), prepared for submission to *Language Resources and
-Evaluation*. The manuscript has not been submitted, accepted or published at the time of this
-release, and the release makes no claim to the contrary. The tag `v1.0.0` fixes the code, result
+Questions* (Pouya Bathaei Pourmand, 2026), which is unpublished. The tag `v1.0.0` fixes the code, result
 files and documentation the manuscript reports. The release is archived on Zenodo through the
 GitHub integration: concept DOI 10.5281/zenodo.22879357, version DOI 10.5281/zenodo.22879358
 (code archive, 201 files).
@@ -320,7 +313,7 @@ terms for the excerpted text.
   `scripts/localisation_contrast.py`: the corpus-contrast computation as a script (reproduces
   `results/localisation/corpus_contrast.json` exactly; the file now also records that one NQ
   question is excluded because its gold document has no non-gold chunk).
-- Documentation corrections found by the pre-submission audit, none of which changes a stored
+- Documentation corrections found by the pre-release audit, none of which changes a stored
   result: four table cells that had been re-rounded from four-decimal summaries (MPNet hit@1 0.334,
   BM25-with-document-local-IDF hit@5 0.734, bge-reranker-base MRR 0.514, one Wilson interval
   [0.404, 0.517]); κ 0.630 for agreement with the automated reference pass; and the provenance of
