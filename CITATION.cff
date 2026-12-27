@@ -40,9 +40,8 @@ abstract: >-
   package is a separate version of the same Zenodo record (doi:10.5281/zenodo.22879569).
   The record's concept DOI, 10.5281/zenodo.22879357, resolves to its latest version,
   currently the annotation package, and DataCite registers it as a CC BY 4.0 dataset, so
-  it is not a DOI for the code. The manuscript "Right document, wrong passage: evidence
-  localisation in retrieval-augmented generation evaluation on QASPER and Natural
-  Questions" describes this version of the study. The work was then expanded
-  (studies/reference_sensitivity_2026-11/) and submitted to Information Processing &
-  Management; it has not been accepted or published. Cite this software release until an
-  article exists.
+  it is not a DOI for the code. This version holds the September 2026 study. The work was
+  then expanded (studies/reference_sensitivity_2026-11/) in the manuscript "Whose evidence
+  counts? Reference construction as a measurement problem in evidence-level retrieval
+  evaluation", submitted to Information Processing & Management; it has not been accepted
+  or published. Cite this software release until an article exists.

@@ -1,9 +1,8 @@
 # docs/paper — supporting documents for the manuscript
 
-The manuscript *Right document, wrong passage: evidence localisation in
-retrieval-augmented generation evaluation on QASPER and Natural Questions* describes the
-September 2026 study (tag `v1.1.0`) and is unpublished. The work was then expanded; the manuscript of
-the expanded study is submitted to *Information Processing & Management* (IP&M) and has not been
+The manuscript of the September 2026 study (tag `v1.1.0`) is unpublished. The work was then expanded; the
+manuscript of the expanded study, *Whose evidence counts? Reference construction as a measurement problem
+in evidence-level retrieval evaluation*, is submitted to *Information Processing & Management* (IP&M) and has not been
 accepted or published. Its public code and results are in
 [`studies/reference_sensitivity_2026-11/`](../../studies/reference_sensitivity_2026-11/README.md). The manuscript itself is not in this repository.
 The documents in this folder record, with their source files, the measurements it draws on. They were written
