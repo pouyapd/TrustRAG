@@ -23,8 +23,9 @@ controls, cluster-level tests), and reporting recommendations. Every per-questio
 every annotator's gold chunks are released, so any reference can be rescored without rerunning a
 model. The study proposes no retrieval method.
 
-**Status.** Submitted to *Information Processing & Management* (IP&M) as a single-author manuscript; not
-accepted or published. The work builds on an earlier TrustRAG study, *Right document, wrong passage*
+**Status.** *Whose evidence counts? Reference construction as a measurement problem in evidence-level
+retrieval evaluation* is submitted to *Information Processing & Management* (IP&M) as a single-author
+manuscript; it is not accepted or published. The work builds on an earlier TrustRAG study
 (September 2026, tag `v1.1.0`, documented in [docs/EARLIER_STUDY_2026-09.md](docs/EARLIER_STUDY_2026-09.md)),
 which was expanded with larger samples, more models, several evidence references and new controls. This
 repository holds the study as released on 28 November 2026. The manuscript has been revised and extended

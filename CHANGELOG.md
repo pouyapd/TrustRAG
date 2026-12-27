@@ -8,6 +8,8 @@ Documentation and labels only; no result, number or figure changes.
   foundation of the work; the expanded study is submitted to *Information Processing & Management*
   (IP&M) and has not been accepted or published. Status notes in older entries of this file are
   shortened to match.
+- **Titles.** The files give the title of the current manuscript and refer to the September 2026 study by
+  its date and tag.
 - **Exploratory analyses.** Their label now reads "not part of the September 2026 study", in
   the three scripts and in the files they write. Only this label changed.
 - **Author line.** No city in the README, `docs/EARLIER_STUDY_2026-09.md` and `.zenodo.json` (repository
@@ -247,10 +249,10 @@ versions remain published.
 
 ## v1.0.0 — 21 September 2026 — research and reproducibility release
 
-This is the software and artefact release corresponding to the manuscript *Right Document, Wrong
-Passage: Evidence Localisation in Retrieval-Augmented Generation Evaluation on QASPER and Natural
-Questions* (Pouya Bathaei Pourmand, 2026), which is unpublished. The tag `v1.0.0` fixes the code, result
-files and documentation the manuscript reports. The release is archived on Zenodo through the
+This is the software and artefact release corresponding to the manuscript of the September 2026 study
+(Pouya Bathaei Pourmand, 2026), which is unpublished. The tag `v1.0.0` fixes the code, result files and
+documentation that manuscript reports. The study was later expanded in *Whose evidence counts? Reference
+construction as a measurement problem in evidence-level retrieval evaluation*. The release is archived on Zenodo through the
 GitHub integration: concept DOI 10.5281/zenodo.22879357, version DOI 10.5281/zenodo.22879358
 (code archive, 201 files).
 

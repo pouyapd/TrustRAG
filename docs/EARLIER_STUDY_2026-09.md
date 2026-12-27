@@ -1,6 +1,6 @@
 # TrustRAG: the September 2026 study (tag v1.1.0)
 
-> This page is the former top-level README of the repository, moved here on 27 November 2026 (links adjusted; status text updated since). It documents the earlier study, *Right document, wrong passage*, and the code and result files fixed at tag [`v1.1.0`](https://github.com/pouyapd/TrustRAG/tree/v1.1.0). The current study is described in the [top-level README](../README.md).
+> This page is the former top-level README of the repository, moved here on 27 November 2026 (links adjusted; status text updated since). It documents the earlier study and the code and result files fixed at tag [`v1.1.0`](https://github.com/pouyapd/TrustRAG/tree/v1.1.0). The current study is described in the [top-level README](../README.md).
 
 
 **Evidence-level evaluation for retrieval-augmented generation (RAG): once a retriever has
@@ -36,7 +36,7 @@ of QASPER questions and 0.35–0.51 of NQ questions, against an analytic chance 
 
 **Contents:** [Overview](#overview) · [How it works](#how-it-works) · [Quickstart](#quickstart) ·
 [Paper status and identifiers](#paper-status-and-identifiers) ·
-[The problem](#the-problem-right-document-wrong-passage) · [What is evaluated](#what-the-framework-evaluates) ·
+[The problem](#the-problem-finding-the-passage-inside-the-document) · [What is evaluated](#what-the-framework-evaluates) ·
 [Main findings](#main-findings) · [Human-reviewed attribution study](#human-reviewed-attribution-study) ·
 [Gold-span completeness audit](#gold-span-completeness-audit) · [Oracle-evidence control](#oracle-evidence-control-a-replication) ·
 [Decomposition and a withdrawn result](#retrieval-decomposition-and-a-withdrawn-result) ·
@@ -125,8 +125,7 @@ the annotation package, and from the corpora and models. The FastAPI service
 
 ## Paper status and identifiers
 
-**Right Document, Wrong Passage: Evidence Localisation in Retrieval-Augmented Generation Evaluation
-on QASPER and Natural Questions.** Pouya Bathaei Pourmand, 2026.
+**The September 2026 study: evidence localisation on QASPER and Natural Questions.** Pouya Bathaei Pourmand, 2026.
 
 **Status:** unpublished manuscript of the September 2026 study. The work was then expanded, updated and
 revised in *Whose evidence counts? Reference construction as a measurement problem in evidence-level
@@ -165,7 +164,7 @@ and NQ against its first annotator, as the manuscript does; the hit@1 range, the
 two significance statements depend on that choice
 ([exploratory analyses](#exploratory-analyses-after-tag-v110)).
 
-## The problem: right document, wrong passage
+## The problem: finding the passage inside the document
 
 A gold span and a retrieved chunk are half-open character intervals in the same document.
 Positive overlap is evidence coverage:
@@ -689,8 +688,8 @@ exists, cite the software release. Version 1.1.0 has no DOI of its own, so the e
 To cite the annotation package itself, use its version DOI,
 [10.5281/zenodo.22879569](https://doi.org/10.5281/zenodo.22879569).
 
-The manuscript *Right document, wrong passage: evidence localisation in retrieval-augmented
-generation evaluation on QASPER and Natural Questions* is unpublished. The expanded study is submitted
+The manuscript of the September 2026 study is unpublished. The expanded study, *Whose evidence counts?
+Reference construction as a measurement problem in evidence-level retrieval evaluation*, is submitted
 to *Information Processing & Management* (IP&M). A citation to the article will replace the software
 citation if it is published.
 
