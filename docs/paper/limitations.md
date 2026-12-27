@@ -5,6 +5,9 @@
 > here is the automated (language-model) annotation pass, not the human labels; the human
 > study in [human_validation_final.md](human_validation_final.md) supersedes it as the
 > reported number. Stage and status of every document: [README.md](README.md) in this folder.
+>
+> Sections 1 to 10 are kept as written on that date. What has been done since, and which limitations
+> remain, is in [Remaining limitations and future work](#remaining-limitations-and-future-work).
 
 Written to be read before any number in `results.md` is quoted. Every item is a
 property of the repository as it stands, not a hedge.
@@ -119,22 +122,79 @@ deterministic configuration.
 
 ---
 
-## What is missing before the paper can be written
+## Remaining limitations and future work
 
-Ordered by how much each blocks a submission.
+*Updated 27 December 2026. This section replaces a task list of 2 September 2026.*
 
-| # | Missing | Blocks | Cost to obtain |
-|---|---|---|---|
-| 1 | **A human annotation pass** over the 200 full-context units | Any "human-validated" claim; the reliability of the reference set | ~4–7 hours of annotator time; tooling already exists |
-| 2 | **A second independent pass** on the full-context package | Inter-annotator kappa for the corrected package | Same as above, ×2 |
-| 3 | **Related-work section and citations** | Section 2 of the paper | Literature search; nothing in the repo |
-| 4 | **A second corpus for the taxonomy-validation experiment** | Generality of the evidence-gating result | One `build_annotation_package.py` run + annotation on e.g. NQ |
-| 5 | **A run with a real generative model behind the annotated package** | Any claim about `hallucination`, `refusal_when_answerable`, `ok_abstained` | `run_llm_experiment.py` exists; needs a new annotation package on its output |
-| 6 | **A threshold-tuning ablation** (held-out split of the reference set) | Whether the taxonomy's errors are rule errors or threshold errors | Cheap: `reclassify.py` re-scores with zero model calls |
-| 7 | **An oracle-context ablation** | Causal language about stage attribution | Moderate; not implemented |
-| 8 | **Distribution of the annotation package** | Anyone reproducing the headline evaluation from a clone — `reports/` is gitignored, and annotation labels are data, not a computation | Decision only: track the 7.5 MB package, or publish it with a checksum (`reproducibility.md` §12) |
+The current manuscript, *Whose evidence counts? Reference construction as a measurement problem in
+evidence-level retrieval evaluation*, is submitted to *Information Processing & Management* (IP&M).
+It has not been accepted or published. Every figure below comes from the public files linked beside it.
 
-Items 1–3 and 8 are required. Items 4–7 strengthen the paper but each can be named as
-future work without weakening the central claim, provided the claim is stated as
-what it is: an evaluation-methodology result measured on one corpus against one
-independent reading.
+### Work completed since 2 September 2026
+
+| Work | Result and scope | Source |
+|---|---|---|
+| Human annotation of the 200 full-context units | Done by one annotator, the author. 43 units were reviewed again after an audit against the guidelines. The evidence gate agrees with the final labels on 0.700 of the units, the document gate on 0.600 | [human_validation_final.md](human_validation_final.md) |
+| Threshold ablation on a held-out half | 144 configurations. The evidence gate moves only from 0.730 to 0.750, so the rules are a larger problem than the thresholds | [Human-reviewed attribution study](../EARLIER_STUDY_2026-09.md#human-reviewed-attribution-study) |
+| Oracle-evidence control | 150 questions, one small generator; a replication of published work | [Oracle-evidence control](../EARLIER_STUDY_2026-09.md#oracle-evidence-control-a-replication) |
+| Gold-span completeness adjudication | 97 of 133 units read by the author; the answer was derivable from the retrieved text in 7 | [Gold-span completeness audit](../EARLIER_STUDY_2026-09.md#gold-span-completeness-audit) |
+| Related work | Targeted review, not a systematic one | [literature_review.md](literature_review.md) |
+| Release of the annotation package | Archived with a checksum on Zenodo | [10.5281/zenodo.22879569](https://doi.org/10.5281/zenodo.22879569) |
+| Study of evidence references | 2,197 QASPER and 1,278 Natural Questions questions, several evidence references, cluster-level tests and random-gold controls | [Study of November 2026](../../studies/reference_sensitivity_2026-11/README.md) |
+
+### Remaining methodological limitations
+
+**Failure-attribution study (September 2026)**
+
+- **One annotator.** The author made all 200 labels. There is no inter-annotator agreement, and the
+  audit told the annotator which units to review again and why. This is agreement with a guided
+  expert reading, not independent validation.
+- **Pilot labels.** 22 of the 200 labels come from a pilot on a truncated display and were never
+  judged again on the full context.
+- **Generation-side categories are not validated.** The annotated run uses an extractive control, not
+  a language model. `hallucination`, `refusal_when_answerable` and `ok_abstained` have no support in
+  the final human labels, and macro F1 over the taxonomy is only 0.48.
+- **One corpus and one configuration.** QASPER dev, 256-token chunks, top-5, MiniLM.
+- **Stage attribution is still a declared mapping.** The oracle-evidence control has 150 questions,
+  one small model and no sham control, and two of its three strata have very few discordant pairs.
+
+**Study of evidence references (public release of 28 November 2026)**
+
+- **One adjudicator for derivability.** The 7 of 133 units rest on the author's judgement, with no
+  reliability estimate. 36 units were never read by a person; allowing for them gives about 5–7%.
+  The check covers QASPER only.
+- **Evidence that no annotator marked stays invisible.** Comparing annotators can only show evidence
+  that at least one of them marked.
+- **The controls have limits.** Part of the gain from the other annotators' evidence is mechanical and
+  part reflects proximity. The controls do not show that models recognise valid evidence as such.
+- **Two corpora and mainly one chunk size.** The main results use 256-token chunks. Sizes of 128 and
+  512 tokens were tested only on subsets of 290 and 300 questions, with three models.
+- **Small models.** The models in this release that cover the full samples have 22M–38M parameters. It
+  contains no language-model reranker.
+- **Multiple comparisons.** Holm correction is applied within each corpus and reference, not across
+  all analyses.
+- **No measurement of answer quality.** The study measures retrieval only.
+
+### Optional future experiments
+
+None of these has been carried out, and the results above are stated without them.
+
+- An independent second annotation of the 200 attribution units, to measure inter-annotator agreement.
+- An independent second adjudication of all 133 derivability units, and a blinded repeat by the author.
+  Both protocols are ready in
+  [`annotation_protocol/`](../../studies/reference_sensitivity_2026-11/annotation_protocol/).
+- The attribution study on a second corpus.
+- An annotated run with a real language model as generator, so that the generation-side categories can
+  be tested.
+- A larger oracle-evidence experiment with a sham control.
+- More corpora with several annotators per question, and other chunk sizes on the full samples.
+
+### Claims the current manuscript does not make
+
+- It does not propose a retrieval method or rank retrievers for practical use.
+- It does not claim that the author's labels were independently validated.
+- It does not claim that the failure taxonomy, or any generation-side category, is validated.
+- It does not claim that a different evidence reference changes the quality of generated answers.
+- It does not claim that the size of the effects holds for other corpora, or that model differences
+  narrow in the same way at other chunk sizes.
+- It does not claim that TrustRAG is a production system.
