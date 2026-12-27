@@ -23,9 +23,12 @@ controls, cluster-level tests), and reporting recommendations. Every per-questio
 every annotator's gold chunks are released, so any reference can be rescored without rerunning a
 model. The study proposes no retrieval method.
 
-**Status.** The study is reported in a single-author journal manuscript, which has not been published.
-The code and results of the earlier study, *Right document, wrong passage* (tag `v1.1.0`), are
-documented in [docs/EARLIER_STUDY_2026-09.md](docs/EARLIER_STUDY_2026-09.md).
+**Status.** Submitted to *Information Processing & Management* (IP&M) as a single-author manuscript; not
+accepted or published. The work builds on an earlier TrustRAG study, *Right document, wrong passage*
+(September 2026, tag `v1.1.0`, documented in [docs/EARLIER_STUDY_2026-09.md](docs/EARLIER_STUDY_2026-09.md)),
+which was expanded with larger samples, more models, several evidence references and new controls. This
+repository holds the study as released on 28 November 2026. The manuscript has been revised and extended
+since then; that material will be added here after the journal's decision.
 
 **[Main findings](#main-findings)** · **[Protocol](#evaluation-protocol)** ·
 **[Reproduce](#reproduce-the-results)** · **[Data and licences](#datasets-and-licences)** ·

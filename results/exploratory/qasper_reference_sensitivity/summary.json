@@ -1,5 +1,5 @@
 {
- "status": "exploratory; not part of the submitted manuscript",
+ "status": "exploratory; not part of the September 2026 study",
  "schemes_defined_in": "src/evaluation/references.py (evidence sets)",
  "input": {
   "path": "results/exploratory/qasper_reference_sensitivity/per_question.json",
